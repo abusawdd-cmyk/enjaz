@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="إنجاز - متجر الكتب الرقمية والقوالب والملخصات الدراسية" />
+  <title>إنجاز | منتجات رقمية جاهزة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="announcement">✨ خصم 50% بمناسبة الإطلاق الجديد على جميع الباقات والقوالب — استخدم كود: <b>ENJAZ50</b></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="إنجاز الرئيسية">
+        <span class="brand-mark">▥</span>
+        <span><strong>إنجاز</strong><small>منتجات رقمية</small></span>
+      </a>
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <a class="active" href="#top">الرئيسية</a>
+        <a href="#categories">ملخصات دراسية</a>
+        <a href="#categories">قوالب إعلانية</a>
+        <a href="#categories">كتب رقمية</a>
+        <a href="#categories">خدمات طلابية</a>
+        <a href="#about">من نحن</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" title="البحث" aria-label="البحث">⌕</button>
+        <button class="text-btn" id="loginBtn">تسجيل الدخول</button>
+        <button class="cart-btn" id="cartBtn">السلة <span id="cartCount">0</span> 🛒</button>
+        <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">منصة رقمية للطلاب وصناع المحتوى</div>
+          <h1>وجهتك الأولى<br><span>للتميز الأكاديمي والمهني</span></h1>
+          <p>ملخصات دراسية شاملة، قوالب إعلانية جاهزة، كتب رقمية وأدوات تساعدك على توفير الوقت وتحقيق المزيد من الإنجازات.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">تصفح المنتجات الآن <span>←</span></a>
+            <a class="btn btn-outline" href="#categories">اكتشف التصنيفات</a>
+            <button class="btn btn-outline" onclick="openCheckout()">إرسال طلب شراء</button>
+          </div>
+          <div class="hero-meta"><span>✓ تحميل فوري</span><span>✓ منتجات قابلة للتعديل</span><span>★ تقييمات موثوقة</span></div>
+        </div>
+        <div class="hero-art" aria-label="صورة توضيحية للمنتجات الرقمية">
+          <div class="glow"></div>
+          <div class="floating-card card-back">قوالب<br><b>إعلانية</b></div>
+          <div class="book-stack"><div class="book book-navy">دليل<br>الإنجاز</div><div class="book book-mint">قوالب<br>إبداعية</div><div class="book book-orange">ملخصات<br>دراسية</div></div>
+          <div class="floating-card card-front">ملفات<br><b>جاهزة</b> ✓</div>
+          <div class="sparkle">✦</div><div class="sparkle sparkle-2">✦</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container features"><div><span>✎</span><b>تحديثات ومحتوى جديد</b><small>منتجات نضيفها باستمرار</small></div><div><span>♧</span><b>دعم فني متواصل</b><small>نساعدك وقت ما تحتاج</small></div><div><span>♢</span><b>جودة عالية وتصميم احترافي</b><small>ملفات مرتبة وسهلة الاستخدام</small></div><div><span>⇩</span><b>ملفات جاهزة للتحميل</b><small>تصل إليك مباشرة</small></div></section>
+
+    <section class="section container" id="categories"><div class="section-heading"><div><span class="section-kicker">اكتشف ما يناسبك</span><h2>تصفح حسب التصنيف</h2></div><a href="#products">عرض الكل ←</a></div><div class="category-grid"><button class="category cat-mint"><span class="cat-icon">🎓</span><b>ملخصات دراسية</b><small>جامعي ومدرسي</small></button><button class="category cat-purple"><span class="cat-icon">📣</span><b>قوالب إعلانية وتسويقية</b><small>جاهزة للتعديل</small></button><button class="category cat-yellow"><span class="cat-icon">📖</span><b>كتب وورقيات رقمية</b><small>EPUB و PDF</small></button><button class="category cat-blue"><span class="cat-icon">📝</span><b>ملفات ونماذج إدارية</b><small>للمشاريع والشركات</small></button></div></section>
+
+    <section class="section container" id="products"><div class="section-heading"><div><span class="section-kicker">منتجات مختارة</span><h2>الأكثر مبيعًا هذا الأسبوع</h2></div><a href="#products">عرض الكل ←</a></div><div class="product-grid" id="productGrid"><article class="product-card"><div class="product-image"><img src="assets/enjaz-ad-template.png" alt="قالب إعلاني إنجاز"><em>منتج تجريبي</em></div><div class="product-info"><small>قوالب إعلانية</small><h3>قالب إعلاني إنجاز</h3><div class="rating">★★★★★ <small>(جديد)</small></div><div class="price">9 ر.س</div><button class="add-cart" onclick="addToCart('قالب إعلاني إنجاز')">أضف للسلة 🛒</button></div></article><article class="product-card"><div class="product-image"><img src="assets/study-summaries.jpg" alt="ملخصات دراسية جامعية"><em>الأكثر طلبًا</em></div><div class="product-info"><small>ملخصات دراسية</small><h3>ملخصات دراسية جامعية</h3><div class="rating">★★★★★ <small>(4.9)</small></div><div class="price">29 ر.س <del>49 ر.س</del></div><button class="add-cart" onclick="addToCart('ملخصات دراسية جامعية')">أضف للسلة 🛒</button></div></article><article class="product-card"><div class="product-image"><img src="assets/digital-marketing-book.jpg" alt="كتاب التسويق الرقمي"><em>كتاب رقمي</em></div><div class="product-info"><small>كتب رقمية</small><h3>كتاب التسويق الرقمي</h3><div class="rating">★★★★★ <small>(4.8)</small></div><div class="price">49 ر.س <del>65 ر.س</del></div><button class="add-cart" onclick="addToCart('كتاب التسويق الرقمي')">أضف للسلة 🛒</button></div></article><article class="product-card"><div class="product-image"><img src="assets/social-templates.jpg" alt="حزمة قوالب السوشيال ميديا"><em>+150 قالب</em></div><div class="product-info"><small>قوالب إعلانية</small><h3>حزمة قوالب السوشيال ميديا</h3><div class="rating">★★★★★ <small>(5.0)</small></div><div class="price">59 ر.س <del>99 ر.س</del></div><button class="add-cart" onclick="addToCart('حزمة قوالب السوشيال ميديا')">أضف للسلة 🛒</button></div></article><article class="product-card"><div class="product-image"><img src="assets/admin-templates.jpg" alt="باقة النماذج الإدارية"><em>PDF + Word</em></div><div class="product-info"><small>ملفات إدارية</small><h3>باقة النماذج الإدارية</h3><div class="rating">★★★★★ <small>(4.9)</small></div><div class="price">39 ر.س <del>59 ر.س</del></div><button class="add-cart" onclick="addToCart('باقة النماذج الإدارية')">أضف للسلة 🛒</button></div></article></div></section>
+
+    <section class="why-section" id="about"><div class="container why-grid"><div><span class="section-kicker">لماذا إنجاز؟</span><h2>أدوات رقمية تساعدك<br>تنجز أكثر وبوقت أقل</h2><p>نختار ونصمم منتجات عملية لتسهيل الدراسة والعمل وصناعة المحتوى.</p></div><div class="why-items"><div><b>01</b><span>منتجات عملية</span><small>مصممة للاستخدام الحقيقي</small></div><div><b>02</b><span>سهولة التحميل</span><small>ملفات منظمة وواضحة</small></div><div><b>03</b><span>أسعار مناسبة</span><small>قيمة عالية مقابل السعر</small></div></div></div></section>
+  </main>
+
+  <footer><div class="container footer-grid"><div><a class="brand" href="#top"><span class="brand-mark">▥</span><span><strong>إنجاز</strong><small>منتجات رقمية</small></span></a><p>منتجات رقمية جاهزة تساعدك على التعلم والإنجاز بشكل أفضل.</p></div><div><h4>روابط سريعة</h4><a href="#products">المتجر</a><a href="#categories">التصنيفات</a><a href="#about">من نحن</a></div><div><h4>الدعم</h4><a href="#">الأسئلة الشائعة</a><a href="#">سياسة الخصوصية</a><a href="#">تواصل معنا</a></div><div><h4>تابعنا</h4><p>نشاركك الجديد من المنتجات والعروض.</p><div class="socials"><span>ف</span><span>𝕏</span><span>◎</span></div></div></div><div class="copyright">© 2026 إنجاز. جميع الحقوق محفوظة.</div></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close-modal" id="closeModal" aria-label="إغلاق">×</button><div id="modalContent"></div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app-v14.js"></script>
+</body>
+</html>
