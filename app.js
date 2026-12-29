@@ -48,3 +48,10 @@ window.showPaymentDetails = showPaymentDetails;
 window.submitOrder = submitOrder;
 window.submitRequest = submitRequest;
 updateCart();
+
+function addToCart(productName){
+  cart.push(productName);
+  updateCart();
+  openModal(`<h2>تمت الإضافة للسلة</h2><p>تمت إضافة <b>${productName}</b> إلى سلتك بنجاح.</p><button class="btn btn-primary" onclick="closeModal()">متابعة التسوق</button>`);
+}
+window.addToCart = addToCart;
