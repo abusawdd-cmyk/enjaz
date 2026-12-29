@@ -1,3 +1,6 @@
+const SUPABASE_URL = 'https://oavmcebaypqkryfhtfgz.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_8HNpcbRxmk_pS7NvpkY58A_Aemv5QPe';
+
 const backdrop = document.getElementById('modalBackdrop');
 const modalContent = document.getElementById('modalContent');
 const cartCount = document.getElementById('cartCount');
@@ -10,7 +13,12 @@ function closeModal(){ backdrop.classList.remove('show'); }
 document.getElementById('closeModal').addEventListener('click', closeModal);
 backdrop.addEventListener('click', e => { if(e.target === backdrop) closeModal(); });
 document.getElementById('cartBtn').addEventListener('click', () => {
-  openModal(`<h2>السلة</h2><p>لا توجد منتجات في السلة حاليًا. ستظهر المنتجات هنا بعد إضافتها للمتجر.</p><button class="btn btn-primary" onclick="closeModal()">متابعة التصفح</button>`);
+  if (!cart.length) {
+    openModal(`<h2>السلة فارغة</h2><p>أضف منتجًا من البطاقات حتى يظهر هنا.</p><button class="btn btn-primary" onclick="closeModal()">متابعة التصفح</button>`);
+    return;
+  }
+  const items = cart.map((item, index) => `<li>${item}<button class="remove-item" onclick="removeFromCart(${index})">حذف</button></li>`).join('');
+  openModal(`<h2>سلة المشتريات</h2><ul class="cart-items">${items}</ul><button class="btn btn-primary" onclick="openCheckout()">إتمام الطلب</button><button class="btn btn-outline" onclick="closeModal()">متابعة التسوق</button>`);
 });
 document.getElementById('loginBtn').addEventListener('click', () => {
   openModal(`<h2>تسجيل الدخول</h2><p>سيتم تفعيل حسابات العملاء مع ربط قاعدة البيانات في المرحلة القادمة.</p><button class="btn btn-primary" onclick="closeModal()">حسنًا</button>`);
@@ -34,9 +42,40 @@ function showPaymentDetails(){
   else if(value === 'unified') el.innerHTML = `<div class="payment-box"><b>تحويل عبر الشبكة الموحدة</b><p>اسم المستلم: العز عبدالسلام عبدالقادر باوهاب</p><p>رقم المستلم: <strong>779878174</strong></p></div>`;
   else el.innerHTML = '';
 }
-function submitOrder(event){
+async function submitOrder(event){
   event.preventDefault();
-  openModal(`<h2>تم استلام طلبك مبدئيًا</h2><p>هذه نسخة الواجهة الأولى. بعد ربط Supabase وتيليجرام سيصل الطلب إليك مباشرة مع صورة السند.</p><button class="btn btn-primary" onclick="closeModal()">إغلاق</button>`);
+  const button = event.target.querySelector('button[type=submit]');
+  button.disabled = true;
+  button.textContent = 'جارٍ إرسال الطلب...';
+  try {
+    const file = document.getElementById('receipt').files[0];
+    const orderId = crypto.randomUUID();
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-');
+    const receiptPath = `${orderId}-${safeName}`;
+    const commonHeaders = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
+    const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/receipts/${receiptPath}`, {
+      method: 'POST', headers: { ...commonHeaders, 'Content-Type': file.type || 'image/jpeg', 'x-upsert': 'false' }, body: file
+    });
+    if (!upload.ok) throw new Error('تعذر رفع صورة السند');
+    const order = {
+      id: orderId,
+      customer_name: document.getElementById('customerName').value.trim(),
+      phone: document.getElementById('customerPhone').value.trim(),
+      payment_method: document.getElementById('paymentMethod').value,
+      depositor_name: document.getElementById('depositorName').value.trim(),
+      receipt_path: receiptPath,
+      status: 'pending'
+    };
+    const saved = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
+      method: 'POST', headers: { ...commonHeaders, 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify(order)
+    });
+    if (!saved.ok) throw new Error('تعذر حفظ الطلب');
+    cart = []; updateCart();
+    openModal(`<h2>تم إرسال طلبك بنجاح</h2><p>رقم الطلب: <b>${orderId.slice(0, 8)}</b></p><p>سيتم التحقق من السند والتواصل معك بعد مراجعة الدفع.</p><button class="btn btn-primary" onclick="closeModal()">إغلاق</button>`);
+  } catch (error) {
+    button.disabled = false; button.textContent = 'إرسال الطلب للمراجعة';
+    openModal(`<h2>تعذر إرسال الطلب</h2><p>${error.message || 'حدث خطأ غير متوقع، حاول مرة أخرى.'}</p><button class="btn btn-primary" onclick="closeModal()">إغلاق</button>`);
+  }
 }
 function submitRequest(event){
   event.preventDefault();
@@ -55,3 +94,6 @@ function addToCart(productName){
   openModal(`<h2>تمت الإضافة للسلة</h2><p>تمت إضافة <b>${productName}</b> إلى سلتك بنجاح.</p><button class="btn btn-primary" onclick="closeModal()">متابعة التسوق</button>`);
 }
 window.addToCart = addToCart;
+
+function removeFromCart(index){ cart.splice(index,1); updateCart(); document.getElementById('cartBtn').click(); }
+window.removeFromCart = removeFromCart;
