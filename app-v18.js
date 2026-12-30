@@ -101,6 +101,6 @@ window.removeFromCart = removeFromCart;
 
 function openOrders(){openModal('<h2>طلباتي</h2><p>أدخل بريدك الإلكتروني لعرض طلباتك وحالتها.</p><input type="email" placeholder="name@example.com" style="width:100%;padding:13px;border:1px solid #d9e5e8;border-radius:10px"><button class="btn btn-primary" style="margin-top:12px" onclick="openModal(\'<h2>طلباتي</h2><p>ستظهر طلباتك هنا بعد تفعيل حساب العميل.</p>\')">متابعة</button>')}
 function openSearch(){openModal('<h2>البحث</h2><input placeholder="ابحث عن كتاب أو قالب..." style="width:100%;padding:13px;border:1px solid #d9e5e8;border-radius:10px">')}
-function openCategories(){document.getElementById('categories').scrollIntoView({behavior:'smooth'})}
+function openCategories(){openModal('<h2>الأقسام</h2><div class="popup-list"><button onclick="closeModal();document.getElementById(\'products\').scrollIntoView({behavior:\'smooth\'})">قوالب إعلانية</button><button onclick="closeModal();document.getElementById(\'products\').scrollIntoView({behavior:\'smooth\'})">كتب رقمية</button><button onclick="closeModal();document.getElementById(\'products\').scrollIntoView({behavior:\'smooth\'})">ملخصات دراسية</button><button onclick="closeModal();document.getElementById(\'products\').scrollIntoView({behavior:\'smooth\'})">ملفات إدارية</button></div>')}
 function openAccount(){document.getElementById('loginBtn').click()}
 window.openOrders=openOrders;window.openSearch=openSearch;window.openCategories=openCategories;window.openAccount=openAccount;
